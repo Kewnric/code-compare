@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CodeMaster Pro — View your practice history and analytics for coding challenges.">
+  <title>CodeMaster Pro — Analytics</title>
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/layout.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" class="header-brand" id="brand-link">
+      <i data-lucide="code-2"></i>
+      <span>CodeMaster Pro</span>
+    </a>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link" id="nav-browse">
+        <i data-lucide="layout-template"></i> <span>Browse</span>
+      </a>
+      <a href="study.html" class="nav-link" id="nav-study">
+        <i data-lucide="book-open"></i> <span>Training Grounds</span>
+      </a>
+      <a href="analytics.html" class="nav-link active" id="nav-analytics">
+        <i data-lucide="bar-chart-3"></i> <span>Analytics</span>
+      </a>
+      <a href="admin.html" class="nav-link" id="nav-admin">
+        <i data-lucide="settings"></i> <span>Admin</span>
+      </a>
+
+      <div class="nav-divider"></div>
+
+      <button onclick="toggleTheme()" title="Toggle Theme" class="header-action" id="theme-toggle-btn">
+        <i data-lucide="moon" id="theme-icon"></i>
+      </button>
+      <button onclick="handleDataExport()" title="Export Data" class="header-action" id="export-btn">
+        <i data-lucide="download"></i>
+      </button>
+      <label title="Import Data" class="header-action" id="import-label">
+        <i data-lucide="upload"></i>
+        <input type="file" accept=".json" class="hidden" id="import-input" onchange="handleDataImport(event)" />
+      </label>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="page-container fade-in-up">
+
+      <div id="view-history-overview">
+        <div class="page-header">
+          <h1 class="page-title">
+            <i data-lucide="bar-chart-3"></i> Analytics Dashboard
+          </h1>
+        </div>
+
+        <h2 style="font-size: 1.125rem; margin-bottom: 0.75rem;">Contribution Heatmap</h2>
+        <div id="heatmap-container" class="heatmap-container"></div>
+
+        <h2 style="font-size: 1.125rem; margin-bottom: 0.75rem; color: var(--color-warning);">Daily Review (SRS)</h2>
+        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">Challenges you scored lowest
+          on or haven't practiced recently.</p>
+        <div id="srs-container" class="card-grid" style="margin-bottom: 2rem;"></div>
+
+        <h2 style="font-size: 1.125rem; margin-bottom: 0.75rem; margin-top: 2rem;">Full History</h2>
+        <div id="history-container"></div>
+      </div>
+
+      <div id="view-history-detail" class="hidden">
+        <button onclick="backToHistoryOverview()" class="btn btn-ghost"
+          style="margin-bottom:1.5rem; color:var(--text-secondary);" id="back-to-overview-btn">
+          <i data-lucide="chevron-left" style="width:18px;height:18px;"></i> Back to Categories
+        </button>
+        <div class="page-header">
+          <h1 class="page-title">
+            <i data-lucide="bar-chart-3"></i> History: <span id="history-detail-title"></span>
+          </h1>
+        </div>
+        <div id="history-detail-container"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="dialog-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div id="dialog-icon" class="modal-icon"></div>
+      <h2 id="dialog-title" class="modal-title"></h2>
+      <p id="dialog-msg" class="modal-desc"></p>
+      <div id="dialog-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/syntax.js"></script>
+  <script src="js/diff.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/io.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadData();
+      renderHistory();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+
+</html>

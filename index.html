@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CodeMaster Pro — Browse and practice coding challenges to sharpen your programming skills.">
+  <title>CodeMaster Pro — Challenge Library</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/layout.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ===== Header / Navbar ===== -->
+  <header class="header">
+    <a href="index.html" class="header-brand" id="brand-link">
+      <i data-lucide="code-2"></i>
+      <span>CodeMaster Pro</span>
+    </a>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link active" id="nav-browse">
+        <i data-lucide="layout-template"></i> <span>Browse</span>
+      </a>
+      <a href="study.html" class="nav-link" id="nav-study">
+        <i data-lucide="book-open"></i> <span>Training Grounds</span>
+      </a>
+      <a href="analytics.html" class="nav-link" id="nav-analytics">
+        <i data-lucide="bar-chart-3"></i> <span>Analytics</span>
+      </a>
+      <a href="admin.html" class="nav-link" id="nav-admin">
+        <i data-lucide="settings"></i> <span>Admin</span>
+      </a>
+
+      <div class="nav-divider"></div>
+
+      <button onclick="toggleTheme()" title="Toggle Theme" class="header-action" id="theme-toggle-btn">
+        <i data-lucide="moon" id="theme-icon"></i>
+      </button>
+      <button onclick="handleDataExport()" title="Export Data" class="header-action" id="export-btn">
+        <i data-lucide="download"></i>
+      </button>
+      <label title="Import Data" class="header-action" id="import-label">
+        <i data-lucide="upload"></i>
+        <input type="file" accept=".json" class="hidden" id="import-input" onchange="handleDataImport(event)" />
+      </label>
+    </nav>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main class="main-content">
+    <div class="page-container fade-in-up">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">
+          <i data-lucide="layout-template"></i> Challenge Library
+        </h1>
+        <div class="search-container">
+          <i data-lucide="search"></i>
+          <input type="text" id="browse-search" oninput="renderBrowse()" placeholder="Search programs..."
+            class="search-input">
+        </div>
+      </div>
+
+      <!-- Challenge Cards Container -->
+      <div id="browse-container"></div>
+    </div>
+  </main>
+
+  <!-- ===== Timer & Variant Setup Modal ===== -->
+  <div id="timer-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-icon">
+        <i data-lucide="settings-2" style="width:48px;height:48px;color:var(--color-primary);"></i>
+      </div>
+      <h2 class="modal-title">Session Setup</h2>
+      <p class="modal-desc" style="font-size:0.875rem;">Select a version and set an optional time limit.</p>
+
+      <div style="text-align:left; margin-bottom:1.5rem;">
+        <label class="form-label">Select Version</label>
+        <select id="timer-variant-select" class="form-select" style="font-weight:600;"></select>
+      </div>
+
+      <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; text-align:left;">
+        <div style="flex:1;">
+          <label class="form-label" style="text-align:center;">Hours</label>
+          <input type="number" id="timer-h" min="0" value="0" class="form-input" style="text-align:center;" />
+        </div>
+        <div style="flex:1;">
+          <label class="form-label" style="text-align:center;">Mins</label>
+          <input type="number" id="timer-m" min="0" value="0" class="form-input" style="text-align:center;" />
+        </div>
+        <div style="flex:1;">
+          <label class="form-label" style="text-align:center;">Secs</label>
+          <input type="number" id="timer-s" min="0" value="0" class="form-input" style="text-align:center;" />
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button onclick="closeTimerModal()" class="btn btn-secondary">Cancel</button>
+        <button onclick="confirmStartPractice()" class="btn btn-primary">
+          <i data-lucide="play" style="width:16px;height:16px;fill:currentColor;"></i> Start
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Generic Dialog Modal ===== -->
+  <div id="dialog-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div id="dialog-icon" class="modal-icon"></div>
+      <h2 id="dialog-title" class="modal-title"></h2>
+      <p id="dialog-msg" class="modal-desc"></p>
+      <div id="dialog-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- ===== Scripts ===== -->
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/syntax.js"></script>
+  <script src="js/diff.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/dialogs.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/browse.js"></script>
+  <script src="js/io.js"></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadData();
+      renderBrowse();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+
+</html>
